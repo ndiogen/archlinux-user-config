@@ -4,17 +4,15 @@ local on_attach = function()
 
     vim.keymap.set('n', 'gd', vim.lsp.buf.definition, { buffer=true })
     vim.keymap.set('n', 'gr', vim.lsp.buf.references, { buffer=true })
+    -- show diagnostics in a floating window
+    vim.keymap.set('n', 'ge', vim.diagnostic.open_float, { buffer=true })
 end
 
 return { setup = function()
     local cmp = require('cmp')
     local copilot_cmp = require("copilot_cmp")
-    local lspconfig = require('lspconfig')
 
     copilot_cmp.setup()
-
-    lspconfig.pylsp.setup{}
-    lspconfig.ts_ls.setup{}
 
     cmp.setup({
         snippet = {
@@ -64,7 +62,12 @@ return { setup = function()
 
     local capabilities = require('cmp_nvim_lsp').default_capabilities()
 
-    lspconfig.clangd.setup{ capabilities = capabilities, on_attach = on_attach }
-    lspconfig.pylsp.setup{ capabilities = capabilities, on_attach = on_attach }
-    lspconfig.ts_ls.setup{ capabilities = capabilities, on_attach = on_attach }
+    vim.lsp.config('clangd', { capabilities = capabilities, on_attach = on_attach })
+    vim.lsp.config('pylsp', { capabilities = capabilities, on_attach = on_attach })
+    vim.lsp.config('ts_ls', { capabilities = capabilities, on_attach = on_attach })
+
+    vim.lsp.enable('clangd')
+    vim.lsp.enable('pylsp')
+    vim.lsp.enable('ts_ls')
+
 end }
