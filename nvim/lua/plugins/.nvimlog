@@ -1,0 +1,11 @@
+WRN 2026-09-17T00:20:02.281 c/nvim.97773.0 server_start:197: Failed to start server: operation not permitted: /run/user/1000/nvim.2.0
+WRN 2026-09-17T00:20:11.561 c/nvim.97773.0 server_start:197: Failed to start server: operation not permitted: /run/user/1000/nvim.2.0
+WRN 2026-09-17T00:22:16.958 c/nvim.97773.0 server_start:197: Failed to start server: operation not permitted: /run/user/1000/nvim.2.0
+WRN 2026-09-17T00:52:23.868 c/nvim.109739.0 server_start:197: Failed to start server: operation not permitted: /run/user/1000/nvim.2.0
+WRN 2026-09-17T00:52:29.979 c/nvim.109739.0 server_start:197: Failed to start server: operation not permitted: /run/user/1000/nvim.2.0
+WRN 2026-09-17T00:52:36.193 c/nvim.109739.0 server_start:197: Failed to start server: operation not permitted: /run/user/1000/nvim.2.0
+WRN 2026-09-17T00:59:06.930 c/nvim.118622.0 server_start:197: Failed to start server: operation not permitted: /run/user/1000/nvim.2.0
+WRN 2026-09-17T01:10:24.707 c/nvim.122571.0 server_start:197: Failed to start server: operation not permitted: /run/user/1000/nvim.2.0
+WRN 2026-09-17T01:10:31.987 c/nvim.122571.0 server_start:197: Failed to start server: operation not permitted: /run/user/1000/nvim.2.0
+WRN 2026-09-17T01:10:40.876 c/nvim.122571.0 server_start:197: Failed to start server: operation not permitted: /run/user/1000/nvim.2.0
+WRN 2026-09-17T01:32:50.876 c/nvim.126162.0 server_start:197: Failed to start server: operation not permitted: /run/user/1000/nvim.2.0
