@@ -36,18 +36,25 @@ return {
             notify_missing_project_config = false,
             build_run_config = {
                 {
-                    extension = { "c", "cpp", "cc", "cxx", "h", "hpp", "hxx" },
-                    cd_root = true,
-                    commands = {
-                        build = "cmake --build ./build",
+                    extension = { "c", "cpp", "cc", "cxx", "h", "hpp", "hxx", "m", "mm", "cu", "cuh", "cmake", "txt", "json" },
+                    -- Editor binds keep cmake-tools' active presets and targets.
+                    -- Project-local Switchboard binds can override these defaults.
+                    binds = {
+                        build = "<Cmd>CMakeBuild<CR>",
+                        run = "<Cmd>CMakeRun<CR>",
+                        test = "<Cmd>CMakeRunTest<CR>",
+                        generate = "<Cmd>CMakeGenerate<CR>",
+                        clean = "<Cmd>CMakeClean<CR>",
+                        preset = "<Cmd>CMakeSelectConfigurePreset<CR>",
+                        stop = "<Cmd>CMakeStopExecutor<CR>",
                     },
                 },
             },
         },
         keys = {
-            { "<F5>", "<cmd>Switchboard split run<cr>", desc = "Run project", silent = true },
-            { "<F6>", "<cmd>Switchboard quickfix build<cr>", desc = "Build project", silent = true },
-            { "<F7>", "<cmd>Switchboard vsplit test<cr>", desc = "Test project", silent = true },
+            { "<F5>", "<cmd>Switchboard bind run<cr>", desc = "Run project", silent = true },
+            { "<F6>", "<cmd>Switchboard bind build<cr>", desc = "Build project", silent = true },
+            { "<F7>", "<cmd>Switchboard bind test<cr>", desc = "Test project", silent = true },
         },
     },
 }

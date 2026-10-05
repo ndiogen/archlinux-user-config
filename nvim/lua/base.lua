@@ -54,9 +54,8 @@ configure = function()
     vim.keymap.set('n', '<C-k>', ":cprev<CR>",   {})
 
     -- Buffers managment
-    vim.keymap.set('n', '<C-b>j', ":bnext<CR>",   {})
-    vim.keymap.set('n', '<C-b>k', ":bprev<CR>",   {})
-    vim.keymap.set('n', '<C-b>c', ":bdelete<CR>", {})
+    vim.keymap.set('n', 'gb', ":bnext<CR>",   {})
+    vim.keymap.set('n', 'gB', ":bprev<CR>",   {})
 
     -- Terminal managment
     vim.keymap.set('t', '<esc>', [[<C-\><C-n>]], {})

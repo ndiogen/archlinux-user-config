@@ -34,6 +34,16 @@ return {
                 return branch and branch ~= "" and ("  " .. text(branch) .. " ") or ""
             end, "Identifier")
 
+            component("left", "CMakePreset", function()
+                -- Statusline redraws must not trigger lazy-loading cmake-tools.
+                local cmake = package.loaded["cmake-tools"]
+                if type(cmake) ~= "table" then return "" end
+                local ok, preset = pcall(cmake.get_configure_preset)
+                if not ok or not preset or preset == "" then return "" end
+                -- Escape statusline control characters in preset names.
+                return " CMake: " .. text(preset):gsub("%%", "%%%%") .. " "
+            end, "Special")
+
             component("left", "GitChanges", function()
                 local status = vim.b.gitsigns_status_dict or {}
                 local changes = {}
@@ -101,7 +111,7 @@ return {
                 end,
             })
 
-            -- Blame arrives asynchronously; refresh cached values without running Git here.
+            -- Refresh asynchronous blame and CMake preset changes.
             local timer = vim.uv.new_timer()
             timer:start(1000, 1000, vim.schedule_wrap(function()
                 if vim.o.laststatus ~= 0 then vim.cmd.redrawstatus() end

@@ -82,7 +82,24 @@ return {
         },
         extensions = {
           file_browser = { hijack_netrw = true },
-          menu = { project = { items = {} } },
+          menu = {
+            project = {
+              items = {
+                { "Build (F6)", "Switchboard bind build" },
+                { "Run (F5)", "Switchboard bind run" },
+                { "Test (F7)", "Switchboard bind test" },
+                { "CMake: generate", "Switchboard bind generate" },
+                { "CMake: clean", "Switchboard bind clean" },
+                { "CMake: select configure preset (F8)", "CMakeSelectConfigurePreset" },
+                { "CMake: select build preset", "CMakeSelectBuildPreset" },
+                { "CMake: select test preset", "CMakeSelectTestPreset" },
+                { "CMake: select build target", "CMakeSelectBuildTarget" },
+                { "CMake: select launch target", "CMakeSelectLaunchTarget" },
+                { "CMake: stop build", "Switchboard bind stop" },
+                { "CMake: stop running program", "CMakeStopRunner" },
+              },
+            },
+          },
         },
       })
 
